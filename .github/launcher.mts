@@ -1,7 +1,7 @@
 // Test a fresh download without changing the checkout or starting a browser or voice model.
 import assert from 'node:assert/strict';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
@@ -14,7 +14,9 @@ const expectedVersion = JSON.parse(readFileSync('package.json', 'utf8')).version
 const windows = process.platform === 'win32';
 const dir = mkdtempSync(join(tmpdir(), 'streamsay launcher '));
 const app = join(dir, 'StreamSay download');
-const cache = windows ? join(dir, 'StreamSay') : join(dir, 'Library/Caches/StreamSay');
+const systemHome = join(dir, 'system user');
+const cachePath = (home: string) => join(home, windows ? 'StreamSay' : 'Library/Caches/StreamSay');
+const cache = cachePath(dir);
 const readyFile = join(dir, 'url');
 const macApp = './Start StreamSay.app/Contents/MacOS/launch-streamsay';
 const busy = createServer();
@@ -33,14 +35,16 @@ try {
   const first = [statSync(runtime).mtimeMs, statSync(library).mtimeMs];
   await launch(address.port, false);
   assert.deepEqual([statSync(runtime).mtimeMs, statSync(library).mtimeMs], first, 'Repeated setup on relaunch');
-  rmSync(cache, { recursive: true });
+  // Use a separate account cache. Windows can keep the previous executable
+  // locked briefly after taskkill has stopped its parent process.
+  mkdirSync(systemHome);
   rmSync(library);
   await launch(address.port, true);
-  assert(!existsSync(cache), 'Ignored working Node.js');
+  assert(!existsSync(cachePath(systemHome)), 'Ignored working Node.js');
   assert(existsSync(library), 'Missing library not repaired');
 } finally {
   busy.close();
-  rmSync(dir, {recursive:true, force:true, maxRetries:5});
+  rmSync(dir, {recursive:true, force:true, maxRetries:10, retryDelay:200});
 }
 
 async function launch(port: number, useSystemNode: boolean) {
@@ -54,9 +58,10 @@ async function launch(port: number, useSystemNode: boolean) {
   const env = { ...process.env };
   for (const key of Object.keys(env)) if (key.toUpperCase() === 'PATH') Reflect.deleteProperty(env, key);
   const system = windows ? join(process.env.SystemRoot!, 'System32') : '/usr/bin:/bin:/usr/sbin:/sbin';
+  const home = useSystemNode ? systemHome : dir;
   const child = spawn(command, args, {
     cwd: app,
-    env: {...env, PATH:useSystemNode ? process.env.PATH : system, HOME:dir, LOCALAPPDATA:dir, NVM_DIR:dir,
+    env: {...env, PATH:useSystemNode ? process.env.PATH : system, HOME:home, LOCALAPPDATA:home, NVM_DIR:home,
       STREAMSAY_TEST_MODE:'1', STREAMSAY_DATA_DIR:dir, STREAMSAY_NO_BROWSER:'1',
       STREAMSAY_READY_FILE:readyFile, PORT:String(port)},
     stdio: ['ignore','inherit','inherit'], detached: !windows,
