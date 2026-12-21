@@ -83,7 +83,7 @@ async function inventory(ref: string) {
 export async function requireCoverage(base: string) {
   assert.match(base, /^[a-f0-9]{40}$/);
   const paths = (await $`git diff --no-renames --name-only -z ${base} HEAD`.text()).split('\0');
-  if (!paths.some(path => /^(src\/|public\/|lib\/|server\.js$|start-)/.test(path))) return;
+  if (!paths.some(path => /^(src\/|public\/|lib\/|server\.js$|start-|Start StreamSay\.app\/Contents\/MacOS\/)/.test(path))) return;
   const previous = await inventory(base);
   const current = await inventory('HEAD');
   assert([...current].some(item => !previous.has(item)),

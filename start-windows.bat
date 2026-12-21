@@ -1,42 +1,56 @@
 @echo off
-setlocal
-rem Double-click this file to start StreamSay. It opens the page in your browser.
-rem Close this window (or press Ctrl+C) to stop StreamSay.
-cd /d "%~dp0"
+setlocal EnableExtensions DisableDelayedExpansion
+cd /d "%~dp0" || exit /b 1
+for %%F in (server.js lib\setup.js package-lock.json) do if not exist "%%F" goto incomplete
 
-rem StreamSay needs Node.js 20 or newer. If it is missing or too old, open the download page and explain.
-set "NODE_OK=1"
-where node >nul 2>nul
-if errorlevel 1 (
-  set "NODE_OK=0"
-  set "NODE_WHY=It is not installed on this computer yet."
+rem Reuse Node only if it can load the ES module used by the TikTok connector.
+for %%F in (node.exe) do set "NODE_BIN=%%~$PATH:F"
+if defined NODE_BIN (
+  "%NODE_BIN%" -e "process.exit(process.features.require_module && ['x64','arm64'].includes(process.arch) ? 0 : 1)" >nul 2>&1
+  if not errorlevel 1 if errorlevel 0 goto setup
 )
-if "%NODE_OK%"=="1" (
-  node -e "process.exit(parseInt(process.versions.node) >= 20 ? 0 : 1)" >nul 2>nul
-  if errorlevel 1 (
-    set "NODE_OK=0"
-    set "NODE_WHY=The one on this computer is too old."
-  )
+
+rem Keep the verified executable private to this user. Never change Windows PATH.
+set "ARCH=%PROCESSOR_ARCHITECTURE%"
+if defined PROCESSOR_ARCHITEW6432 set "ARCH=%PROCESSOR_ARCHITEW6432%"
+set "NODE_VERSION=24.24.0"
+if /i "%ARCH%"=="ARM64" (
+  set "ARCH=arm64"
+  set "DIGEST=d195496fd982b3eb399836039a4e94a110c887aa500d33ac3e4c0a4f347de096"
+) else if /i "%ARCH%"=="AMD64" (
+  set "ARCH=x64"
+  set "DIGEST=48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e"
+) else (
+  echo StreamSay needs 64-bit Windows on an Intel, AMD or ARM computer.
+  goto failed
 )
-if "%NODE_OK%"=="0" (
-  echo.
-  echo StreamSay needs Node.js, a free program, version 20 or newer. %NODE_WHY%
-  echo.
-  echo Your web browser is opening the Node.js page now:
-  echo   1. Press the green button marked LTS.
-  echo   2. Open the file it downloads and click Next until it finishes.
-  echo   3. Come back and double-click this file again.
-  echo.
-  if not defined STREAMSAY_NO_BROWSER start "" https://nodejs.org
-  pause
-  exit /b 1
-)
-node lib\check-install.js
-if errorlevel 1 (
-  echo Installing what StreamSay needs ^(about a minute^)...
-  call npm ci
-  if errorlevel 1 ( echo The install failed. Check your internet connection and try again. & pause & exit /b 1 )
-)
+set "NODE_BIN=%LOCALAPPDATA%\StreamSay\node-v%NODE_VERSION%-%ARCH%\node.exe"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command ^
+  "$ErrorActionPreference = 'Stop'; $dest = $env:NODE_BIN; $dir = Split-Path -Parent $dest;" ^
+  "if ((Test-Path -LiteralPath $dest) -and (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -eq $env:DIGEST) { exit 0 };" ^
+  "Write-Host 'Downloading Node.js for StreamSay...'; [void][IO.Directory]::CreateDirectory($dir);" ^
+  "$temp = Join-Path $dir ([IO.Path]::GetRandomFileName()); try {" ^
+  "  $url = 'https://nodejs.org/dist/v' + $env:NODE_VERSION + '/win-' + $env:ARCH + '/node.exe';" ^
+  "  & ($env:SystemRoot + '\System32\curl.exe') -q -fsSL --proto '=https' --retry 2 --connect-timeout 15 --max-time 300 -o $temp $url;" ^
+  "  if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $temp -Algorithm SHA256).Hash -ne $env:DIGEST) { throw 'Could not download and verify Node.js.' };" ^
+  "  Move-Item -LiteralPath $temp -Destination $dest -Force" ^
+  "} finally { if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force } }"
+if errorlevel 1 goto setupFailed
+
+:setup
+"%NODE_BIN%" lib\setup.js
+if errorlevel 1 goto setupFailed
 set "STREAMSAY_DESKTOP_LAUNCH=1"
-node server.js
-if errorlevel 1 ( pause & exit /b 1 )
+"%NODE_BIN%" server.js
+if errorlevel 1 goto failed
+exit /b 0
+
+:incomplete
+echo Extract the entire StreamSay ZIP and keep its files together.
+goto failed
+
+:setupFailed
+echo Setup stopped. Check your connection and disk space, then open StreamSay again.
+:failed
+if not defined STREAMSAY_NO_BROWSER pause
+exit /b 1

@@ -14,6 +14,13 @@ assert.deepEqual(calls, ['playSound(sound, speak, signal)'], 'Review direct audi
 
 const manifest = await Bun.file('package.json').json();
 const lock = await Bun.file('package-lock.json').json();
+assert.equal(lock.version, manifest.version, 'Outdated package-lock.json version');
+assert.equal(lock.packages[''].version, manifest.version, 'Outdated root package version in lockfile');
+const plist = await Bun.file('Start StreamSay.app/Contents/Info.plist').text();
+for (const key of ['CFBundleShortVersionString', 'CFBundleVersion']) {
+  const version = plist.match(new RegExp('<key>' + key + '</key>\\s*<string>([^<]+)</string>'))?.[1];
+  assert.equal(version, manifest.version, 'Outdated Mac launcher ' + key);
+}
 for (const field of ['dependencies', 'devDependencies', 'optionalDependencies']) {
   assert.deepEqual(lock.packages[''][field], manifest[field], 'Outdated package lock for ' + field);
 }

@@ -9,17 +9,17 @@ One ZIP works on both Mac and Windows. [View the latest release notes](https://g
 ## Start in three steps
 
 1. **Download** the ZIP using the button above. You’ll need a computer and an internet connection for setup.
-2. **Install [Node.js LTS](https://nodejs.org/)** once if you don’t already have Node.js 20 or newer.
-3. **Extract the ZIP** and open the launcher for your computer. Keep all the files together.
+2. **Extract the ZIP** into its own folder. Keep all the files together.
+3. **Double-click the launcher** for your computer. StreamSay sets up Node.js and its libraries automatically.
 
 | Computer | Open StreamSay |
 | --- | --- |
-| **Mac** | Double-click the ZIP in Finder. Open the extracted folder and double-click **Start StreamSay**. |
-| **Windows** | Right-click the ZIP and choose **Extract All**. Open the extracted folder and double-click **start-windows.bat**. |
+| **Mac** | Double-click **Start StreamSay** in the extracted folder. |
+| **Windows** | Double-click **start-windows.bat** in the extracted folder. |
 
-Your browser opens automatically. The first start can take a minute while StreamSay installs what it needs. [Get help starting StreamSay](#3-start-streamsay).
+Your browser opens automatically when StreamSay is ready. The first start can take a few minutes. [Get help starting StreamSay](#3-start-streamsay).
 
-*StreamSay was called LiveVoice until December 2026. If you find the old name in a video or a link, it is the same program.*
+**Following an older tutorial?** In StreamSay 1.7.0 and later, skip the step where you install Node.js. The launcher handles it for you. Older videos may call StreamSay **LiveVoice**.
 
 ## Set up StreamSay
 
@@ -106,8 +106,7 @@ StreamSay does one job: it reads your live out loud. It has no on-screen overlay
 
 ## What you need
 
-- A Mac or a Windows computer. Phones and tablets cannot run StreamSay.
-- Node.js 20 or newer. For the optional Kokoro voice, use Node 20.9 or newer. We recommend the current LTS version.
+- A Mac or a 64-bit Windows computer. Phones and tablets cannot run StreamSay.
 - Chrome or Edge. The voice and the sounds play inside the page, so this page has to stay open.
 - An internet connection.
 - A TikTok account that goes live, or a YouTube channel that goes live.
@@ -116,19 +115,16 @@ StreamSay does one job: it reads your live out loud. It has no on-screen overlay
 
 ## 1. Get the files
 
-[Download StreamSay for Mac and Windows](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip) and extract the ZIP into its own folder. Check that the [official release](https://github.com/ayoola66/streamsay/releases/latest) comes from **ayoola66/streamsay**. See [security checks and known issues](SECURITY.md).
+[Download StreamSay for Mac and Windows](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip). Check that the [official release](https://github.com/ayoola66/streamsay/releases/latest) comes from **ayoola66/streamsay**. See [security checks and known issues](SECURITY.md).
 
 Developers can also clone the repository with `git clone https://github.com/ayoola66/streamsay.git`.
 
-## 2. Install Node.js (once)
+## 2. Extract the ZIP
 
-Node.js is a free program that StreamSay runs on. You install it like any other app, and you do not need the Terminal.
+- **Mac** — Double-click the ZIP in Finder.
+- **Windows** — Right-click the ZIP and choose **Extract All**.
 
-1. Go to https://nodejs.org and press the green button marked **LTS**.
-2. Open the file it downloads (a `.pkg` file on a Mac, an `.msi` file on Windows).
-3. Click Continue (Mac) or Next (Windows) until it says it is finished.
-
-That is all. If you forget, the start file in the next step opens the Node.js page for you. Nerds can check with `node -v`, which should print `v20` or higher.
+Open the extracted folder. Keep all the files together in a folder where you can save changes.
 
 ## 3. Start StreamSay
 
@@ -136,27 +132,29 @@ That is all. If you forget, the start file in the next step opens the Node.js pa
 
 Double-click **Start StreamSay** (`Start StreamSay.app`) in the extracted folder. Keep it with the other StreamSay files. It starts without opening Terminal.
 
-If macOS blocks the unsigned app or it cannot see the rest of the extracted folder, use the terminal steps below. `start-mac.command` is also available for Macs with a standard Terminal setup.
+If macOS asks you to choose a folder, select the extracted StreamSay folder. You can also double-click `start-mac.command` to run the same setup in Terminal.
 
 ### On Windows
 
 Double-click `start-windows.bat`.
 
-- If Windows shows "Windows protected your PC", press **More info**, then **Run anyway**.
+Windows may ask for permission to open the file. Check that you downloaded it from the official repository before you continue.
 
 ### What happens next (Mac and Windows)
 
-The first run installs what StreamSay needs. That takes about a minute and needs internet. Your browser opens once StreamSay is ready. If the browser does not open, use the address shown in the StreamSay window.
+StreamSay checks for a compatible Node.js. If it needs one, it downloads and verifies a private copy for your user account. It leaves any other Node.js installations alone. You don’t need to install Node.js or Bun yourself.
+
+Keep your internet connection on during setup. StreamSay checks its libraries each time you start it and downloads them when they’re missing or need repair. Your browser opens once StreamSay is ready. If the browser does not open, use the address shown in the StreamSay window.
 
 On a Mac, click **Stop StreamSay** in the StreamSay window when you finish. On Windows, close the command window or press Ctrl+C. StreamSay starts when you open the launcher.
 
 ### From the terminal (Mac, Windows or Linux)
 
-Open a terminal in the StreamSay folder and run:
+For a manual developer start, install Bun and a recent Node.js LTS with support for loading ES modules through `require()`. Open a terminal in the StreamSay folder and run
 
 ```
-npm ci
-npm start
+bun install --ignore-scripts
+bun run start
 ```
 
 Then open http://localhost:3000.
@@ -268,12 +266,12 @@ Close StreamSay. [Download StreamSay for Mac and Windows](https://github.com/ayo
 | "is not live right now" | Go live first, then press Connect. Check the username under Accounts. |
 | "Rate limited" | Wait a few minutes, or add a free Euler Stream key under Accounts. |
 | No sound | Click anywhere on the page once. Check the browser tab is not muted, the computer volume, and the volume under Sound & voice. |
-| "Node.js is not installed" | Install Node.js (step 2), close the window and start again. |
-| The install fails | Check your internet connection and start again. |
-| Mac will not open the app | Use the terminal steps in section 3. |
-| Windows blocks the file | More info, then Run anyway. |
+| Setup cannot download or verify a file | Check your internet connection and free disk space, then double-click the launcher again. |
+| The launcher cannot find StreamSay | Extract the entire ZIP into a folder you can write to. Start StreamSay from inside that folder. |
+| Mac will not open the app | Check the source of the download. Try `start-mac.command` in the same folder. |
+| Windows blocks the file | Check the download source and your computer’s app permissions. |
 | "The server is older than this page" | Close StreamSay and start it again. |
-| Port 3000 is already in use | The double-click launchers try the next free port. If you start manually, use `PORT=3001 npm start` on Mac or Linux. On Windows, run `set PORT=3001` and then `npm start`. Open http://localhost:3001. |
+| Port 3000 is already in use | The double-click launchers try the next free port. If you start manually, use `PORT=3001 bun run start` on Mac or Linux. On Windows, run `set PORT=3001` and then `bun run start`. Open http://localhost:3001. |
 | Something else | Open the **Log** tab, press **Copy log**, and review the summary before sharing. It includes timings and categories. Names and comments remain visible in Live activity. Diagnostic entries use fixed categories. |
 
 If you see **Settings changed elsewhere**, reload the older tab before editing again. The newer save on disk is protected. If StreamSay cannot read your settings, it disables saving until you fix the file and reload. Blank API key fields keep the existing keys.
@@ -285,7 +283,8 @@ If you see **Settings changed elsewhere**, reload the older tab before editing a
 - Edit the strict TypeScript in `src/`. The local server starts in `src/server.ts`. Platform adapters, voice processing, storage and event grouping live in `src/lib/`. The browser uses `src/public/` for session ownership, playback, settings and history. Both sides share `src/contracts.d.ts`.
 - Install development dependencies with `bun install`. Run `bun run typecheck` and `bun run build` before testing. Commit the generated `server.js` and scripts in `lib/` and `public/` alongside the sources. GitHub checks that they match. The launchers use these files directly.
 - `bun run test` runs the tests in a temporary folder on a spare port. Your settings, keys and log stay separate.
-- Developers can run `bun qa/browser.ts` and open the printed URL in Chrome for automated playback checks. These simulate the audio devices and event stream. The normal Mac and Windows launchers do not need Bun.
+- Developers can run `bun qa/browser.ts` and open the printed URL in Chrome for automated playback checks. These simulate the audio devices and event stream.
+- The desktop launchers use a temporary, checksum-verified Bun installer to read `package-lock.json` with lifecycle scripts disabled. The private Node.js cache lives in `~/Library/Caches/StreamSay` on Mac and `%LOCALAPPDATA%\StreamSay` on Windows. Run `node .github/launcher.mts` with Node.js 24 on either platform to test setup in a temporary folder.
 - In a Git checkout, install the pinned linter with `(cd .github/tools && bun ci --ignore-scripts)`, then use `bun run lint`. Run `bun .github/package.ts` to test a ZIP made from the staged tree.
 - Run `bun run endurance` to exercise eight hours of simulated event flow, sample retained heap and report CPU time. The clock is accelerated. This measures the grouping engine only. The replay cases in `qa/replays.json` include reconstructed TikTok sequences from prior diagnostics and clearly labelled synthetic cases. Recorded sequences preserve event order, approximate relative timing and anonymous identity relationships. Messages, gift labels and all YouTube inputs are synthetic. Tests never read local logs.
 - Every bug fix needs a regression test. Reproduce the failure first and confirm the test passes with the fix. CI requires a new or changed assertion, browser check or replay case for runtime changes. Comments and test renames alone do not count. Reviewers verify the assertions cover the actual bug.

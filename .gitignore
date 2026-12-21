@@ -1,4 +1,5 @@
 node_modules
+.streamsay-setup-*/
 config.json
 config.json.tmp
 sounds

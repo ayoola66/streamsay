@@ -10,14 +10,31 @@ end run
 APPLESCRIPT
 }
 
-if [[ ! -f "$project_dir/start-mac.command" ]]; then
-  dialog "StreamSay needs the rest of the extracted folder. Keep this launcher next to start-mac.command. If macOS moved the app for security, use start-mac.command from the folder." "OK"
+if [[ ! -f "$project_dir/start-mac.command" && -z "$STREAMSAY_NO_BROWSER" ]]; then
+  # macOS can launch a downloaded app from a separate, read-only location.
+  project_dir=$(/usr/bin/osascript -e 'POSIX path of (choose folder with prompt "Choose the extracted StreamSay folder containing start-mac.command.")') || exit 1
+fi
+if [[ ! -f "$project_dir/start-mac.command" || ! -f "$project_dir/server.js" ]]; then
+  message="Extract the entire StreamSay ZIP and keep its files together."
+  if [[ -n "$STREAMSAY_NO_BROWSER" ]]; then
+    print -u2 -r -- "$message"
+  else
+    dialog "$message" "OK"
+  fi
   exit 1
 fi
 
 # A private temporary directory carries startup status between the launcher and server.
 work_dir=$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/streamsay-launch.XXXXXXXX") || exit 1
+hide_progress() {
+  if [[ -n "$progress_pid" ]]; then
+    kill "$progress_pid" 2>/dev/null
+    wait "$progress_pid" 2>/dev/null
+    progress_pid=""
+  fi
+}
 cleanup() {
+  hide_progress
   if [[ -n "$server_pid" ]]; then
     kill -TERM "$server_pid" 2>/dev/null
     wait "$server_pid" 2>/dev/null
@@ -30,9 +47,16 @@ trap 'exit 1' HUP INT TERM
 ready_file="${STREAMSAY_READY_FILE:-$work_dir/url}"
 STREAMSAY_READY_FILE="$ready_file" /bin/zsh -f "$project_dir/start-mac.command" >"$work_dir/startup" 2>&1 &
 server_pid=$!
+ticks=0
 while [[ ! -s "$ready_file" ]] && kill -0 "$server_pid" 2>/dev/null; do
   /bin/sleep 0.2
+  (( ticks++ ))
+  if [[ $ticks == 6 && -z "$STREAMSAY_NO_BROWSER" && ! -s "$ready_file" ]]; then
+    /usr/bin/osascript -e 'display dialog "Setting up StreamSay. The first launch needs internet and can take a few minutes. Your browser will open when StreamSay is ready." with title "StreamSay" buttons {"Hide"} default button 1' >/dev/null 2>&1 &
+    progress_pid=$!
+  fi
 done
+hide_progress
 if [[ ! -s "$ready_file" ]]; then
   message="StreamSay could not start. $(/usr/bin/tail -n 8 "$work_dir/startup")"
   if [[ -n "$STREAMSAY_NO_BROWSER" ]]; then
