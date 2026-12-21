@@ -23,13 +23,13 @@ Your browser opens automatically when StreamSay is ready. The first start can ta
 
 ## Set up StreamSay
 
-**Watch these after you open StreamSay.** They show every step on screen, so you know exactly how to use StreamSay. Together they take about two minutes. Watch them in order.
+**Watch these in order, starting from downloading StreamSay.** They show every step on screen, so you know exactly how to set up and use StreamSay. Together they take about two and a half minutes.
 
 | | |
 |---|---|
-| [![Step 1: get your free Euler key](docs/videos/1-get-euler-key.png)](https://youtu.be/3pxCYWj2dO4) | **1. Get your free Euler key** (50 s)<br>Sign up with Euler Stream and copy your key. The key is optional, but it helps if TikTok says you are rate limited. |
-| [![Step 2: paste your key into StreamSay](docs/videos/2-paste-key.png)](https://youtu.be/f0YFHdmRVcE) | **2. Paste your key into StreamSay** (28 s)<br>One box on the Accounts tab. It saves by itself and stays on your computer. |
-| [![Step 3: first test, then go live](docs/videos/3-first-test.png)](https://youtu.be/ucaQnKVyOYI) | **3. First test, then go live** (39 s)<br>Type your username, press a test gift, hear it, then press Connect once you are live. |
+| [![Step 1: download and start StreamSay](docs/videos/1-download-and-start.png)](https://youtu.be/BNWUapia3G0) | **1. Download and start StreamSay** (49 s)<br>Download the ZIP from GitHub, extract it, then open **Start StreamSay** on a Mac or `start-windows.bat` on Windows. StreamSay 1.7.0 sets up Node.js automatically. |
+| [![Step 2: get your Euler Stream API key](docs/videos/2-get-euler-key.png)](https://youtu.be/ess3OKHnM3s) | **2. Get your Euler Stream API key** (47 s, optional for TikTok)<br>Get a free Euler Stream API key and paste it into StreamSay’s Accounts tab. Optional for TikTok; it helps if you are rate limited. |
+| [![Step 3: how to use StreamSay on TikTok](docs/videos/3-use-the-app.png)](https://youtu.be/gV_gbzR5BUE) | **3. How to use StreamSay on TikTok** (49 s)<br>Enter your username, test a gift, turn on Chat, choose a voice and volume, go live on TikTok, then click Connect. |
 
 
 ## Free, and how to say thanks
@@ -110,7 +110,7 @@ StreamSay does one job: it reads your live out loud. It has no on-screen overlay
 - Chrome or Edge. The voice and the sounds play inside the page, so this page has to stay open.
 - An internet connection.
 - A TikTok account that goes live, or a YouTube channel that goes live.
-  - TikTok works without a key. A free Euler Stream key is optional: add one if TikTok connections fail with a rate-limit message (videos 1 and 2).
+  - TikTok works without a key. A free Euler Stream key is optional: add one if TikTok connections fail with a rate-limit message (video 2).
   - YouTube needs a free API key (instructions below).
 
 ## 1. Get the files
