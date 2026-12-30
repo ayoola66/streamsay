@@ -2,13 +2,13 @@
 
 **StreamSay speaks your TikTok or YouTube live out loud.** It says who joined, who gifted, who followed and what people comment, so you can look at your viewers instead of your phone. It is free.
 
-[![Download the StreamSay ZIP](https://raw.githubusercontent.com/ayoola66/streamsay/main/.github/download.svg)](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip)
+**[Download StreamSay for Windows](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay-Windows-x64.exe)** (Intel or AMD) · [Windows ARM64](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay-Windows-arm64.exe)
 
-For Windows, look for **StreamSay-Windows-x64.exe** under **Assets** on the [latest release](https://github.com/ayoola66/streamsay/releases/latest). Choose **StreamSay-Windows-arm64.exe** if your PC has an ARM processor. The ZIP supports Mac and Windows.
+[Download the ZIP for Mac or Windows](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip) · [Release notes](https://github.com/ayoola66/streamsay/releases/latest)
 
 ## Start in three steps
 
-1. **Download** the Windows executable from the release assets or use the ZIP button above on Mac.
+1. **Download** the Windows executable or the Mac ZIP using the links above.
 2. **Open StreamSay.** On Windows, double-click the executable you downloaded. On Mac, extract the ZIP and double-click **Start StreamSay** in the extracted folder.
 3. **Keep your internet connection on** while StreamSay prepares its libraries.
 
@@ -254,7 +254,7 @@ To move to another computer, copy `config.json` and `settings.json` across. For 
 
 ## Updating
 
-Close StreamSay. For Windows executable updates, download and open the new executable. StreamSay keeps your settings in `%LOCALAPPDATA%\StreamSay\Data`. To bring settings across from the ZIP version, close StreamSay after the first start and copy `config.json` and `settings.json` from the old folder into that Data folder.
+Close StreamSay. For Windows executable updates, download and open the new executable. StreamSay keeps your settings in `%LOCALAPPDATA%\StreamSay\Data`. To bring settings across from the ZIP version, close StreamSay after the first start and copy `config.json`, `settings.json` and any custom `sounds` folder into that Data folder.
 
 For ZIP updates, [download the ZIP](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip) and extract it into a new folder. Copy your `config.json` and `settings.json` from your old folder before starting the new version. If you cloned the repository, run `git pull` instead. The double-click files check the installed libraries and refresh outdated versions from the lockfile. This may download the voice model again.
 
