@@ -2,20 +2,15 @@
 
 **StreamSay speaks your TikTok or YouTube live out loud.** It says who joined, who gifted, who followed and what people comment, so you can look at your viewers instead of your phone. It is free.
 
-[![Download StreamSay for Mac and Windows](https://raw.githubusercontent.com/ayoola66/streamsay/main/.github/download.svg)](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip)
+[![Download the StreamSay ZIP](https://raw.githubusercontent.com/ayoola66/streamsay/main/.github/download.svg)](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip)
 
-One ZIP works on both Mac and Windows. [View the latest release notes](https://github.com/ayoola66/streamsay/releases/latest).
+For Windows, look for **StreamSay-Windows-x64.exe** under **Assets** on the [latest release](https://github.com/ayoola66/streamsay/releases/latest). Choose **StreamSay-Windows-arm64.exe** if your PC has an ARM processor. The ZIP supports Mac and Windows.
 
 ## Start in three steps
 
-1. **Download** the ZIP using the button above. You’ll need a computer and an internet connection for setup.
-2. **Extract the ZIP** into its own folder. Keep all the files together.
-3. **Double-click the launcher** for your computer. StreamSay sets up Node.js and its libraries automatically.
-
-| Computer | Open StreamSay |
-| --- | --- |
-| **Mac** | Double-click **Start StreamSay** in the extracted folder. |
-| **Windows** | Double-click **start-windows.bat** in the extracted folder. |
+1. **Download** the Windows executable from the release assets or use the ZIP button above on Mac.
+2. **Open StreamSay.** On Windows, double-click the executable you downloaded. On Mac, extract the ZIP and double-click **Start StreamSay** in the extracted folder.
+3. **Keep your internet connection on** while StreamSay prepares its libraries.
 
 Your browser opens automatically when StreamSay is ready. The first start can take a few minutes. [Get help starting StreamSay](#3-start-streamsay).
 
@@ -27,7 +22,7 @@ Your browser opens automatically when StreamSay is ready. The first start can ta
 
 | | |
 |---|---|
-| [![Step 1: download and start StreamSay](docs/videos/1-download-and-start.png)](https://youtu.be/BNWUapia3G0) | **1. Download and start StreamSay** (49 s)<br>Download the ZIP from GitHub, extract it, then open **Start StreamSay** on a Mac or `start-windows.bat` on Windows. StreamSay 1.7.0 sets up Node.js automatically. |
+| [![Step 1: download and start StreamSay](docs/videos/1-download-and-start.png)](https://youtu.be/BNWUapia3G0) | **1. Download and start StreamSay** (49 s)<br>This video shows the ZIP setup. If your release offers a Windows executable, download it from **Assets** and double-click it. |
 | [![Step 2: get your Euler Stream API key](docs/videos/2-get-euler-key.png)](https://youtu.be/ess3OKHnM3s) | **2. Get your Euler Stream API key** (47 s, optional for TikTok)<br>Get a free Euler Stream API key and paste it into StreamSay’s Accounts tab. Optional for TikTok; it helps if you are rate limited. |
 | [![Step 3: how to use StreamSay on TikTok](docs/videos/3-use-the-app.png)](https://youtu.be/gV_gbzR5BUE) | **3. How to use StreamSay on TikTok** (49 s)<br>Enter your username, test a gift, turn on Chat, choose a voice and volume, go live on TikTok, then click Connect. |
 
@@ -115,11 +110,11 @@ StreamSay does one job: it reads your live out loud. It has no on-screen overlay
 
 ## 1. Get the files
 
-[Download StreamSay for Mac and Windows](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip). Check that the [official release](https://github.com/ayoola66/streamsay/releases/latest) comes from **ayoola66/streamsay**. See [security checks and known issues](SECURITY.md).
+Get the Windows executable or the ZIP from the [official StreamSay release](https://github.com/ayoola66/streamsay/releases/latest) on **ayoola66/streamsay**. See [security checks and known issues](SECURITY.md).
 
 Developers can also clone the repository with `git clone https://github.com/ayoola66/streamsay.git`.
 
-## 2. Extract the ZIP
+## 2. Extract the ZIP if you downloaded it
 
 - **Mac** — Double-click the ZIP in Finder.
 - **Windows** — Right-click the ZIP and choose **Extract All**.
@@ -136,13 +131,15 @@ If macOS asks you to choose a folder, select the extracted StreamSay folder. You
 
 ### On Windows
 
-Double-click `start-windows.bat`.
+Double-click the StreamSay executable you downloaded. It includes Node.js, runs under your Windows account and sets up its libraries on first start. Keep its window open while you use StreamSay.
+
+If you have an older release or chose the ZIP, extract it and double-click `start-windows.bat`.
 
 Windows may ask for permission to open the file. Check that you downloaded it from the official repository before you continue.
 
 ### What happens next (Mac and Windows)
 
-StreamSay checks for a compatible Node.js. If it needs one, it downloads and verifies a private copy for your user account. It leaves any other Node.js installations alone. You don’t need to install Node.js or Bun yourself.
+The Windows executable uses its included copy of Node.js. The ZIP launchers check for a compatible version and download a verified private copy if needed. StreamSay handles Node.js and Bun setup for you.
 
 Keep your internet connection on during setup. StreamSay checks its libraries each time you start it and downloads them when they’re missing or need repair. Your browser opens once StreamSay is ready. If the browser does not open, use the address shown in the StreamSay window.
 
@@ -257,7 +254,9 @@ To move to another computer, copy `config.json` and `settings.json` across. For 
 
 ## Updating
 
-Close StreamSay. [Download StreamSay for Mac and Windows](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip) and extract it into a new folder. Copy your `config.json` and `settings.json` from your old folder before starting the new version. If you cloned the repository, run `git pull` instead. The double-click files check the installed libraries and refresh outdated versions from the lockfile. This may download the voice model again.
+Close StreamSay. For Windows executable updates, download and open the new executable. StreamSay keeps your settings in `%LOCALAPPDATA%\StreamSay\Data`. To bring settings across from the ZIP version, close StreamSay after the first start and copy `config.json` and `settings.json` from the old folder into that Data folder.
+
+For ZIP updates, [download the ZIP](https://github.com/ayoola66/streamsay/releases/latest/download/StreamSay.zip) and extract it into a new folder. Copy your `config.json` and `settings.json` from your old folder before starting the new version. If you cloned the repository, run `git pull` instead. The double-click files check the installed libraries and refresh outdated versions from the lockfile. This may download the voice model again.
 
 ## Problems
 

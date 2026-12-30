@@ -20,7 +20,7 @@ jobs:
   download:
     if: github.repository == 'ayoola66/streamsay'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
@@ -55,3 +55,19 @@ jobs:
           fi
           gh release download "$TAG" --pattern StreamSay.zip --dir published
           bun .github/download.ts verify
+      - name: Build and attach Windows downloads
+        if: ${{ hashFiles('tagged/.github/windows-package.ts') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bun .github/windows-package.ts StreamSay.zip windows-downloads
+          gh release view "$TAG" --json assets --jq '.assets[].name' > assets.txt
+          for file in windows-downloads/*.exe; do
+            name="${file##*/}"
+            if grep -Fxq "$name" assets.txt; then
+              echo "Already attached $name"
+            else
+              gh release upload "$TAG" "$file"
+            fi
+          done
