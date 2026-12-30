@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -13,6 +13,7 @@ const root = mkdtempSync(join(tmpdir(), 'StreamSay Windows '));
 const executable = join(root, 'StreamSay.exe');
 const ready = join(root, 'ready');
 const home = join(root, 'StreamSay');
+const settings = { common: { engine: 'browser' } };
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
 try {
   copyFileSync(process.argv[2], executable);
@@ -24,11 +25,12 @@ try {
   const runtime = join(app, 'node.exe');
   const library = join(app, 'node_modules', 'express', 'index.js');
   const installed = [runtime, library].map(path => statSync(path).mtimeMs);
-  await launch();
+  writeFileSync(join(home, 'Data', 'settings.json'), JSON.stringify(settings));
+  await launch(settings);
   assert.deepEqual([runtime, library].map(path => statSync(path).mtimeMs), installed);
   rmSync(library);
   rmSync(join(app, 'public', 'app.js'));
-  await launch();
+  await launch(settings);
   assert(existsSync(library), 'Missing library was not repaired');
   assert(existsSync(join(app, 'public', 'app.js')), 'Missing app file was not repaired');
   assert(existsSync(join(home, 'Data')), 'Default per-user data directory was not created');
@@ -39,7 +41,7 @@ try {
   rmSync(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
 }
 
-async function launch() {
+async function launch(expectedSettings?: typeof settings) {
   rmSync(ready, { force: true });
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => key.toUpperCase() !== 'PATH'));
   const system = join(process.env.SystemRoot!, 'System32');
@@ -62,6 +64,11 @@ async function launch() {
         const response = await fetch(new URL('/api/version', url), { signal: AbortSignal.timeout(5000) });
         assert(response.ok);
         assert.equal((await response.json()).appVersion, version);
+        if (expectedSettings) {
+          const saved = await fetch(new URL('/api/settings', url), { signal: AbortSignal.timeout(5000) });
+          assert(saved.ok);
+          assert.deepEqual(await saved.json(), expectedSettings);
+        }
         const page = await fetch(url, { signal: AbortSignal.timeout(5000) });
         assert(page.ok);
         assert.match(await page.text(), /<title>StreamSay/);
