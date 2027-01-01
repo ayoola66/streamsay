@@ -11,6 +11,7 @@ import { registerStorage } from './lib/storage';
 import { registerVoice } from './lib/voice';
 import { registerSessions } from './lib/sessions';
 import { registerSimulation } from './lib/simulate';
+import { seedStarterSounds } from './lib/starter-sounds';
 import { listenDesktop, openDesktop } from './lib/desktop';
 
 // Your settings, keys, log and sounds live next to this file. Tests point this somewhere else so they never touch yours.
@@ -98,6 +99,8 @@ registerSimulation(app, storage, emit, log);
 // ---- Sound effects: your own audio files, kept in the sounds/ folder ----
 const SOUND_DIR = path.join(DATA_DIR, 'sounds');
 fs.mkdirSync(SOUND_DIR, { recursive: true });
+try { seedStarterSounds(path.join(__dirname, 'sounds'), SOUND_DIR); }
+catch (error) { console.warn('Could not copy the starter sounds: ' + (error instanceof Error ? error.message : String(error))); }
 const SOUND_FILE = /^[^.].*\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i;
 const safeSoundName = (n: unknown) => path.basename(String(n || '')).replace(/[^\w.\- ()]/g, '_');
 app.use('/sounds', express.static(SOUND_DIR));

@@ -322,6 +322,39 @@ test('the test server wrote its log and settings in the temporary folder, not ne
   assert.ok(dir.startsWith(os.tmpdir()) && dir !== ROOT);
 });
 
+test('a fresh sounds folder starts with the recordings that ship with StreamSay, and they play', async () => {
+  const names = await (await fetch(base + '/api/sounds')).json();
+  const shipped = fs.readdirSync(path.join(ROOT, 'sounds')).filter((f) => f.endsWith('.mp3')).sort();
+  assert.equal(shipped.length, 20);
+  assert.deepEqual(names, shipped);
+  const audio = await fetch(base + '/sounds/' + encodeURIComponent('Sad trombone.mp3'));
+  assert.equal(audio.status, 200);
+  assert.equal(audio.headers.get('content-type'), 'audio/mpeg');
+  assert.equal(fs.existsSync(path.join(dir, 'sounds', 'SOUND-CREDITS.md')), true);
+});
+test('starter sounds are copied once, never replace your own file, and a deleted one stays deleted', () => {
+  const { seedStarterSounds, STARTER_MARKER } = require('../lib/starter-sounds');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'streamsay-seed-'));
+  try {
+    const shipped = path.join(root, 'shipped'), mine = path.join(root, 'mine');
+    fs.mkdirSync(shipped); fs.mkdirSync(mine);
+    fs.writeFileSync(path.join(shipped, 'Clap.mp3'), 'shipped clap');
+    fs.writeFileSync(path.join(shipped, 'Wow.mp3'), 'shipped wow');
+    fs.writeFileSync(path.join(shipped, 'notes.txt'), 'not a sound');
+    fs.writeFileSync(path.join(mine, 'Clap.mp3'), 'my own clap');
+    assert.equal(seedStarterSounds(shipped, shipped), 0);
+    assert.equal(seedStarterSounds(shipped, mine), 1);
+    assert.equal(fs.readFileSync(path.join(mine, 'Clap.mp3'), 'utf8'), 'my own clap');
+    assert.equal(fs.readFileSync(path.join(mine, 'Wow.mp3'), 'utf8'), 'shipped wow');
+    assert.equal(fs.existsSync(path.join(mine, 'notes.txt')), false);
+    fs.unlinkSync(path.join(mine, 'Wow.mp3'));
+    assert.equal(seedStarterSounds(shipped, mine), 0);
+    assert.equal(fs.existsSync(path.join(mine, 'Wow.mp3')), false);
+    fs.unlinkSync(path.join(mine, STARTER_MARKER));
+    assert.equal(seedStarterSounds(shipped, mine), 1);
+    assert.equal(seedStarterSounds(path.join(root, 'missing'), mine), 0);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
 test('TikTok filters its startup batch before grouping and publishes connected before the newest activity', async () => {
   await reset({ shareWaitSec: 1 });
   await post('/api/config', { tiktokUsername: 'test' });

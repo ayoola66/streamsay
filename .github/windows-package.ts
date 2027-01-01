@@ -24,7 +24,8 @@ try {
   const members = (await $`unzip -Z1 ${zip}`.text()).trim().split(/\r?\n/);
   const runtime = members.filter(name =>
     /^(?:server\.js|package\.json|package-lock\.json|LICENSE|SECURITY\.md|README\.md)$/.test(name) ||
-    /^(?:lib|public)\/[a-zA-Z0-9_.-]+$/.test(name));
+    /^(?:lib|public)\/[a-zA-Z0-9_.-]+$/.test(name) ||
+    /^sounds\/[a-zA-Z0-9_. -]+\.(?:mp3|md)$/.test(name));
   await $`unzip -q ${zip} ${runtime} -d ${work}`;
   const app = new Map<string, ArrayBuffer>();
   for (const name of runtime) app.set(name, await Bun.file(join(work, name)).arrayBuffer());

@@ -160,8 +160,26 @@
   #log .k { flex:none; min-width:66px; text-align:center; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:var(--raised); color:var(--dim); }
   #log .k-gift, #log .k-rush, #log .k-follow, #log .k-subscribe, #log .k-powershare { background:color-mix(in srgb, var(--brand-b) 16%, var(--surface)); color:var(--brand-t); }
   #log .muted { opacity:.62; }
-  #log:empty::before, #syslog:empty::before { content:"Nothing here yet. When someone joins, sends a gift or chats, it shows up here. Use Test to try it now."; display:block; color:var(--dim); font-size:14px; padding:28px 4px; }
+  #log:empty::before, #syslog:empty::before { content:"Nothing here yet. When someone joins, sends a gift or chats, it shows up here."; display:block; color:var(--dim); font-size:14px; padding:28px 4px; }
   #syslog:empty::before { content:"The log is empty."; }
+
+  /* ---------- Sound effects board ---------- */
+  .sbcol { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .sbcol > .card { margin-bottom:0; }
+  .sbvols { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 14px; align-items:center; margin:8px 0 10px; }
+  .sbvols label { margin:6px 0; white-space:nowrap; }
+  .sbhead { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .sbgrid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin:14px 0 4px; }
+  .sbtile { display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .sbplay { position:relative; width:100%; min-height:76px; padding:10px 8px; border-radius:14px; border:1px solid var(--line); background:var(--raised); font-size:15px; font-weight:600; line-height:1.2; text-align:center; transition:transform .08s, background .15s, border-color .15s; }
+  .sbplay:active { transform:scale(.96); }
+  .sbplay.hit { animation:sbhit .35s ease-out; }
+  @keyframes sbhit { from { background:color-mix(in srgb, var(--brand-b) 26%, var(--raised)); border-color:var(--brand-t); } to { background:var(--raised); border-color:var(--line); } }
+  .sbkey { position:absolute; top:6px; left:9px; font-size:11px; font-weight:600; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .sbswap { display:none; min-height:34px; font-size:12px; padding:0 4px 0 8px; text-overflow:ellipsis; }
+  .sbtile.drop .sbplay { border-color:var(--brand-t); background:color-mix(in srgb, var(--brand-b) 16%, var(--raised)); }
+  .sbgrid.editing .sbswap { display:block; }
+  .sbgrid.editing .sbplay { min-height:60px; }
 
   /* ---------- Rules, sounds, tiers ---------- */
   .rule { display:grid; grid-template-columns:176px minmax(0,1fr); gap:12px; align-items:center; margin-bottom:10px; }
@@ -284,10 +302,31 @@
           <div class="hint" style="margin:0 0 6px">These are the on/off switches. A type you untick is not spoken, plays no sound and is not listed, and stays off until you tick it again. It is the same switch as the one next to that type under Messages.</div>
           <div id="log" aria-live="off"></div>
         </div>
-        <div class="card">
-          <h2>Try it without going live</h2>
-          <div class="hint" style="margin:0 0 12px">These go through your real messages and sounds, so you hear exactly what a live would. Showing <span class="platTag" data-name></span> events.</div>
-          <div class="row" id="sim"></div>
+        <div class="sbcol">
+          <div class="card">
+            <div class="sbhead">
+              <h2>Sound effects</h2>
+              <div class="row" style="gap:6px">
+                <button class="small" id="sbReset" type="button" hidden>Reset</button>
+                <button class="small" id="sbEdit" type="button" aria-pressed="false">Swap sounds</button>
+                <button class="small" id="sbStop" type="button">Stop</button>
+              </div>
+            </div>
+            <div class="sbvols">
+              <label for="sbVoiceVol">Voice volume <span id="sbVoiceV"></span></label>
+              <input type="range" id="sbVoiceVol" min="0" max="1" step="0.1">
+              <label for="sbFxVol">Effects volume <span id="sbFxV"></span></label>
+              <input type="range" id="sbFxVol" min="0" max="1" step="0.1">
+            </div>
+            <div class="hint" id="sbHint" style="margin:0"></div>
+            <div id="soundboard" class="sbgrid"></div>
+            <div class="hint" id="sbNote" role="status" aria-live="polite"></div>
+          </div>
+          <div class="card">
+            <h2>Try it without going live</h2>
+            <div class="hint" style="margin:0 0 12px">These go through your real messages and sounds, so you hear exactly what a live would. Showing <span class="platTag" data-name></span> events.</div>
+            <div class="row" id="sim"></div>
+          </div>
         </div>
       </div>
     </section>

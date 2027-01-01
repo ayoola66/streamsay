@@ -3,10 +3,15 @@ import assert from 'node:assert/strict';
 import { $ } from 'bun';
 
 const files = (await $`git ls-files -z`.text()).split('\0');
+// The only tracked sounds are the recordings that ship with the app, and each one must be credited in SOUND-CREDITS.md.
+const credited = new Set([...(await Bun.file('sounds/SOUND-CREDITS.md').text()).matchAll(/^\| (.+?\.mp3) \|/gm)].map(m => 'sounds/' + m[1]));
+credited.add('sounds/SOUND-CREDITS.md');
 for (const path of files) {
-  assert(!/(^|\/)(\.streamsay-recovery\/.*|(config|settings)\.json(\..*tmp)?|gifts-cache\.json|\.env(\..*)?|.*\.log|sounds\/.*)$/.test(path),
+  assert(!/(^|\/)(\.streamsay-recovery\/.*|(config|settings)\.json(\..*tmp)?|gifts-cache\.json|\.env(\..*)?|.*\.log)$/.test(path),
     'Remove local data from the tracked files: ' + path);
+  assert(!path.startsWith('sounds/') || credited.has(path), 'Remove local data from the tracked files, or credit the sound in sounds/SOUND-CREDITS.md: ' + path);
 }
+for (const path of credited) assert(files.includes(path), 'Credited sound is missing from the repository: ' + path);
 const app = await Bun.file('public/playback.mjs').text();
 // Sound previews must enter the queue. Only pump should call the raw audio function.
 const calls = app.match(/\bplaySound\s*\([^)]*\)/g)?.filter(call => !call.startsWith('playSound(id,'));

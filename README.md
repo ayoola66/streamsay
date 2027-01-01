@@ -64,6 +64,7 @@ Everything below is in the free app. There is no paid tier, and nothing is cappe
 | No daily limit on how much is spoken | Yes |
 | Your own sound files (mp3, wav, ogg, m4a) per event, plus five built-in sounds | Yes |
 | A different sound and message for one specific gift | Yes |
+| Sound effects board: nine buttons you press by hand while live (or keys 1 to 9). 20 real recordings come with it, and any mp3 you put in the sounds folder can go on a button | Yes |
 | Special messages for bigger gifts (by diamonds, or Super Chat amount) | Yes |
 | Skip the line being said, or mute and clear the queue | Yes |
 
@@ -219,6 +220,7 @@ The four numbers are in the "Shares and gift rushes" card under Messages. Put 0 
 
 - **Voice.** The default is Kokoro, a free natural voice that runs on your computer. The first spoken line is slow because it downloads the voice model once (about 90 MB). After that it works offline. If Kokoro cannot load, StreamSay uses your browser's voice and the Log tab records the fallback category. Set **Gift voice** to give gifts and gift rushes a separate voice, or leave it on **Use default voice**.
 - **Sound effects.** Under Sound & voice you can add your own mp3, wav, ogg or m4a files (up to 10 MB each) and pick one for each kind of event. The sound plays first, then the spoken line. Five built-in sounds work without any files.
+- **Sound effects board.** On the Live tab, nine buttons play a clap, laugh, drum roll and so on the moment you press them, or press keys 1 to 9. Press **Swap sounds** to choose another sound for a button. The list is every sound file in your `sounds/` folder, so to add one, copy an mp3 (or wav, ogg, m4a) into that folder, or choose **Upload your own sound…**, or drag a file onto a button. The file name is the button name. 20 recordings come with StreamSay; where each one is from is in `sounds/SOUND-CREDITS.md`. Delete any you do not want.
 - **Gifts with their own sound.** Add a row for one specific gift (Rose, Galaxy, Lion and so on) to give it its own sound and message. The gift list fills in as gifts arrive, and the full list loads the first time you connect to a TikTok live.
 - **Big gifts.** Add a tier such as "at least 100 diamonds" to say something special for a bigger gift. On YouTube the number is the Super Chat amount in your currency.
 - **Which one wins.** A gift with its own row always uses that row, however much it is worth (a Money Gun worth 500 gets your Money Gun message, not the "100 plus" one). A gift without a row uses the highest tier its value reaches. Anything else uses the general Gifts message.
@@ -242,7 +244,7 @@ Everything is in the StreamSay folder, next to `server.js`, so it survives a ref
 | --- | --- |
 | `config.json` | usernames, API keys, YouTube check interval |
 | `settings.json` | messages, sounds, blocked words, voice, theme, waiting times. TikTok and YouTube each keep their own. |
-| `sounds/` | your sound files |
+| `sounds/` | your sound files and the 20 recordings that come with StreamSay |
 | `streamsay-private.log` | recent diagnostic categories, capped at 2 MB. **Clear log and file** removes this file and the current Log view |
 | `.streamsay-recovery/` | local recovery key, encrypted snapshots and any encrypted damaged originals. Keep this entire folder private |
 
@@ -297,6 +299,6 @@ StreamSay is an independent tool. It is not made by or connected to TikTok, YouT
 
 StreamSay is free software under the **GNU Affero General Public License v3.0** (AGPL-3.0). In plain words: anyone can use it for free, for any purpose, and anyone can read and change the code. If you share a changed version, you must share your changes under the same licence and say where it came from. The full text is in [LICENSE](LICENSE).
 
-The name StreamSay and the coachAOG name and logo are not covered by that licence. The other packages StreamSay uses, such as the TikTok connector and the Kokoro voice, keep their own licences. This is a plain-language summary, not legal advice.
+The sound effects that come with StreamSay are public-domain (CC0) recordings from Freesound; the list is in `sounds/SOUND-CREDITS.md`. The name StreamSay and the coachAOG name and logo are not covered by that licence. The other packages StreamSay uses, such as the TikTok connector and the Kokoro voice, keep their own licences. This is a plain-language summary, not legal advice.
 
 Copyright (C) 2026 coachAOG.

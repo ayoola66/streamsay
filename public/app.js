@@ -9,6 +9,7 @@ import { $, el, input } from './dom.mjs';
 import { syncLogs, trimLogs, receiveLog, clearLogView } from './logs.mjs';
 import { clog, post, errorMessage } from './requests.mjs';
 import { bindAudioControls } from './audio-controls.mjs';
+import { bindSoundboard } from './soundboard.mjs';
 import { bindAccounts } from './accounts.mjs';
 import { loadPreferences } from './preferences.mjs';
 import { createAnnouncements } from './announcements.mjs';
@@ -98,6 +99,9 @@ const reminder = bindIdleReminder({
 const { mentionsMe, loadAccounts, saveAccounts } = bindAccounts(accountStatus);
 const { renderSounds, rememberGift, setCatalog } = bindAudioControls({
     settings, playback, persist, getPlatform: () => platform, previewOwner: () => previewOwner,
+});
+bindSoundboard({
+    C, persist, isMuted: () => muted, log: (level, message) => clog(level, 'sound', message),
 });
 const { handleEvent, clearJoins, clearGifts, resetCooldowns, trimCooldowns } = createAnnouncements({
     settings, playbackWindow, enqueue, isMuted: () => muted, mentionsMe, rememberGift,

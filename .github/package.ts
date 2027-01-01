@@ -39,7 +39,7 @@ try {
   await $`zip -q ${altered} config.json`.cwd(app);
   await assert.rejects(verifyDownload(download, altered), /Unexpected release files/);
   const files = (await $`unzip -Z1 ${zip}`.text()).trim().split('\n').filter(p => !p.endsWith('/')).sort();
-  const folders = ['src','lib','public','test','qa','docs/videos'];
+  const folders = ['src','lib','public','test','qa','docs/videos','sounds'];
   const expected = ['.npmrc','LICENSE','README.md','SECURITY.md','package.json','package-lock.json',
     'tsconfig.browser.json','tsconfig.server.json','start-mac.command','start-windows.bat','server.js',
     'Start StreamSay.app/Contents/Info.plist','Start StreamSay.app/Contents/MacOS/launch-streamsay',

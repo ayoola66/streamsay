@@ -2,7 +2,28 @@ node_modules
 .streamsay-setup-*/
 config.json
 config.json.tmp
-sounds
+sounds/*
+!sounds/Clap.mp3
+!sounds/Laugh.mp3
+!sounds/Wow.mp3
+!sounds/Aww.mp3
+!sounds/Drum roll.mp3
+!sounds/Rimshot.mp3
+!sounds/Applause.mp3
+!sounds/Airhorn.mp3
+!sounds/Sad trombone.mp3
+!sounds/Cheer.mp3
+!sounds/Boo.mp3
+!sounds/Ding.mp3
+!sounds/Whoosh.mp3
+!sounds/Record scratch.mp3
+!sounds/Boing.mp3
+!sounds/Ta-da.mp3
+!sounds/Gasp.mp3
+!sounds/Crickets.mp3
+!sounds/Ka-ching.mp3
+!sounds/Dun dun dun.mp3
+!sounds/SOUND-CREDITS.md
 gifts-cache.json
 settings.json
 settings.json.tmp

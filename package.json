@@ -1,6 +1,6 @@
 {
   "name": "streamsay",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Speaks joins, gifts, shares and comments from your TikTok or YouTube live, out loud, on your own computer",
   "engines": {
     "node": ">=20"
@@ -29,7 +29,8 @@
   "overrides": {
     "onnxruntime-node": "1.22.0",
     "sharp": "0.35.6",
-    "adm-zip": "0.6.1"
+    "adm-zip": "0.6.1",
+    "ws": "8.23.4"
   },
   "devDependencies": {
     "@types/node": "20.19.27",

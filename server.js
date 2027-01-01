@@ -11,6 +11,7 @@ const storage_1 = require("./lib/storage");
 const voice_1 = require("./lib/voice");
 const sessions_1 = require("./lib/sessions");
 const simulate_1 = require("./lib/simulate");
+const starter_sounds_1 = require("./lib/starter-sounds");
 const desktop_1 = require("./lib/desktop");
 // Your settings, keys, log and sounds live next to this file. Tests point this somewhere else so they never touch yours.
 // LIVEVOICE_DATA_DIR is the old name of this setting (the app used to be called LiveVoice); still honoured.
@@ -92,6 +93,12 @@ app.get('/api/version', (req, res) => res.json({ version: SERVER_VERSION, appVer
 // ---- Sound effects: your own audio files, kept in the sounds/ folder ----
 const SOUND_DIR = path.join(DATA_DIR, 'sounds');
 fs.mkdirSync(SOUND_DIR, { recursive: true });
+try {
+    (0, starter_sounds_1.seedStarterSounds)(path.join(__dirname, 'sounds'), SOUND_DIR);
+}
+catch (error) {
+    console.warn('Could not copy the starter sounds: ' + (error instanceof Error ? error.message : String(error)));
+}
 const SOUND_FILE = /^[^.].*\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i;
 const safeSoundName = (n) => path.basename(String(n || '')).replace(/[^\w.\- ()]/g, '_');
 app.use('/sounds', express.static(SOUND_DIR));
