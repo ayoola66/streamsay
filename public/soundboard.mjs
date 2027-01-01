@@ -67,15 +67,28 @@ export function bindSoundboard({ C, persist, isMuted, log }) {
         note('');
         playFile(slots[slot].slice(5));
     }
-    function choices(current) {
+    // The list under one button. A sound that another button already has is greyed out and says which button, so
+    // you can see at a glance what is on the board and what is still free. The button's own sound stays pickable.
+    function choices(slot) {
+        const current = slots[slot];
+        const taken = new Map();
+        slots.forEach((id, i) => { if (i !== slot && id !== current && !taken.has(id))
+            taken.set(id, i + 1); });
         const mine = library.map((f) => 'file:' + f);
         if (!mine.includes(current))
             mine.push(current);
+        const option = (id, text, disabled = false) => Object.assign(document.createElement('option'), { value: id, textContent: text, selected: id === current, disabled });
         const upload = Object.assign(document.createElement('option'), { value: UPLOAD, textContent: 'Upload your own sound…' });
-        const group = el('optgroup', { label: 'Sounds' });
-        for (const id of mine)
-            group.append(Object.assign(document.createElement('option'), { value: id, textContent: labelOf(id), selected: id === current }));
-        return [upload, group];
+        const free = el('optgroup', { label: 'Not on the board yet' });
+        const used = el('optgroup', { label: 'Already on the board' });
+        for (const id of mine) {
+            const button = taken.get(id);
+            if (button === undefined)
+                free.append(option(id, labelOf(id)));
+            else
+                used.append(option(id, `${labelOf(id)} (button ${button})`, true));
+        }
+        return used.children.length ? [upload, free, used] : [upload, free];
     }
     // Uploads go into the same sounds folder as the Sound & voice tab uses. Several files fill the next buttons in turn.
     const picker = Object.assign(document.createElement('input'), { type: 'file', multiple: true, accept: '.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm,audio/*' });
@@ -116,7 +129,7 @@ export function bindSoundboard({ C, persist, isMuted, log }) {
                 hit.classList.add('hit');
             };
             const swap = el('select', { className: 'sbswap', ariaLabel: `Sound for button ${i + 1}` });
-            swap.append(...choices(id));
+            swap.append(...choices(i));
             swap.onchange = () => {
                 if (swap.value === UPLOAD) {
                     swap.value = id;

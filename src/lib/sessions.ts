@@ -4,7 +4,7 @@ import { connectYouTube } from './youtube';
 import type { EventFlow } from './flow';
 import type { Storage } from './storage';
 import type { Emit, Log, Push, SetStatus, Send } from './runtime';
-import type { Platform } from '../contracts';
+import type { Platform, LiveHost } from '../contracts';
 
 export interface Session {
   owner: string | null;
@@ -21,7 +21,7 @@ export interface ProviderContext {
   log: Log;
   push: Push;
   setStatus: SetStatus;
-  markConnected: (session: Session, message: string) => void;
+  markConnected: (session: Session, message: string, host?: LiveHost) => void;
   endSession: (session: Session, state: 'idle' | 'error', message: string, closeConnection?: boolean) => void;
 }
 
@@ -50,8 +50,8 @@ export function registerSessions(app: Express, storage: Storage, emit: Emit, pus
     setStatus(state, session.platform, message, session.owner);
   }
 
-  function markConnected(session: Session, message: string) {
-    setStatus('connected', session.platform, message, session.owner);
+  function markConnected(session: Session, message: string, host?: LiveHost) {
+    setStatus('connected', session.platform, message, session.owner, host);
     session.ready = true;
   }
 

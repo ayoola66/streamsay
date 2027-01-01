@@ -2,6 +2,7 @@ import { LiveSession } from './session.mjs';
 import { bindIdleReminder } from './idle-reminder.mjs';
 import { HistoryView } from './history.mjs';
 import { KINDS, PLATFORM_NAME } from './settings.mjs';
+import { spokenHost } from './names.mjs';
 import { isEnabled, setEnabled } from './enabled.mjs';
 import { PlaybackWindow } from './timing.mjs';
 import type { Platform, EventKind, LiveEvent, LiveStatus, StreamMessage } from '../contracts.js';
@@ -357,7 +358,7 @@ es.onmessage = (m) => {
     if (d.logRun) syncLogs(d.logRun);
     $('statusMsg').textContent = d.message; $('status').className = d.state; showStatusHelp(d);
     document.body.dataset.state = d.state;
-    $('pillText').textContent = d.state === 'connected' ? `Connected to ${d.platform ? PLATFORM_NAME[d.platform] : 'live'}` : d.state === 'connecting' ? 'Connecting...' : d.state === 'error' ? 'Problem, see Live' : 'Not connected';
+    $('pillText').textContent = d.state === 'connected' ? (d.host?.handle && d.platform ? `Connected to @${d.host.handle} on ${PLATFORM_NAME[d.platform]}` : `Connected to ${d.platform ? PLATFORM_NAME[d.platform] : 'live'}`) : d.state === 'connecting' ? 'Connecting...' : d.state === 'error' ? 'Problem, see Live' : 'Not connected';
     const { stop, announce } = live.transition(d);
     if (stop || announce) reminder.sync();
     if (d.state === 'connected' && !live.audible) {
@@ -368,7 +369,11 @@ es.onmessage = (m) => {
     const busy = ['connecting', 'connected'].includes(d.state);
     if (busy && d.platform && platform !== d.platform) setPlatform(d.platform);
     lockPlatform(busy ? d.platform : null);
-    if (announce) enqueue(`Connected to ${d.platform === 'youtube' ? 'YouTube' : 'TikTok'}. Listening now.`, RANK.system);
+    if (announce) {
+      // Say whose live it is, so you can tell by ear that it is the right one: "Connected to Coach AOG TikTok Live."
+      const who = spokenHost(d.host), where = d.platform === 'youtube' ? 'YouTube' : 'TikTok';
+      enqueue(`Connected to ${who ? `${who} ${where} Live` : where}. Listening now.`, RANK.system);
+    }
     renderLive();
   }
   else if (d.type === 'pulse' && live.state === 'connected' && live.platform === d.platform) { live.pulse = d; renderLive(); }

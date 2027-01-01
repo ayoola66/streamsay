@@ -22,11 +22,17 @@ export interface LiveEvent {
   member?: boolean;
 }
 export type EventDetails = Omit<LiveEvent, 'kind' | 'user' | 'platform'>;
+// Whose live the app is connected to: the account handle (no @) and the display name on the profile, which may be empty.
+export interface LiveHost {
+  handle: string;
+  name: string;
+}
 export interface LiveStatus {
   state: ConnectionState;
   platform: Platform | null;
   message: string;
   owner: string | null;
+  host?: LiveHost;
 }
 
 export interface PublicConfig {

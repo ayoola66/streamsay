@@ -47,6 +47,7 @@ Everything below is in the free app. There is no paid tier, and nothing is cappe
 | | TikTok LIVE | YouTube Live |
 |---|---|---|
 | Reads comments out loud | Yes (off by default, switch it on) | Yes |
+| Says whose live it connected to ("Connected to Coach AOG TikTok Live") | Yes | Yes |
 | Thanks gifts by name | Yes | Super Chats and Super Stickers |
 | Welcomes joins, grouped ("Ada, Sam and 3 others") | Yes | No (YouTube does not report joins) |
 | Thanks new followers | Yes, by name | New subscribers, without a name |

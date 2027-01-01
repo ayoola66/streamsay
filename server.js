@@ -67,8 +67,8 @@ const { log, logRun } = (0, logging_1.registerLog)(app, DATA_DIR, push);
 const testMode = process.env.STREAMSAY_TEST_MODE === '1' && DATA_DIR !== __dirname;
 const storage = (0, storage_1.registerStorage)(app, DATA_DIR, testMode, push, log);
 const loadKokoro = (0, voice_1.registerVoice)(app);
-const setStatus = (state, platform, message, owner = null) => {
-    status = { state, platform, message, owner };
+const setStatus = (state, platform, message, owner = null, host) => {
+    status = host ? { state, platform, message, owner, host } : { state, platform, message, owner };
     console.log(`[${platform || '-'}] ${state}`);
     push('status', status);
     log(state === 'error' ? 'error' : state === 'connected' ? 'ok' : 'info', platform || 'app', message);

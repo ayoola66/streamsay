@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { foldFancy, clean, speakableName } from '../public/names.mjs';
+import { foldFancy, clean, speakableName, spokenHandle, spokenHost } from '../public/names.mjs';
 
 // Built from code points so the test file does not depend on how an editor shows these letters.
 const range = (start, text) => [...text].map((c) => String.fromCodePoint(start + c.charCodeAt(0) - 65)).join('');
@@ -126,4 +126,26 @@ test('real names that only look a bit like generated ones are still spoken', () 
     const r = speakableName(s);
     assert.deepEqual([r.ok, r.name], [true, said], s);
   }
+});
+
+test('a handle is said the way a person would say it', () => {
+  assert.equal(spokenHandle('helpmedia_a.w.a'), 'helpmedia A W A');   // pieces split at _ and . ; single letters are spelled
+  assert.equal(spokenHandle('@CoachAOG'), 'Coach A O G');             // a case change splits it, a short all-caps piece is spelled letter by letter
+  assert.equal(spokenHandle('coachaog'), 'coachaog');                 // no way to split a plain word, so it is said as one
+  assert.equal(spokenHandle('xkcd'), 'X K C D');                      // no vowel: spelled out
+  assert.equal(spokenHandle('sam2024'), 'sam 2024');
+  assert.equal(spokenHandle(''), '');
+  assert.equal(spokenHandle(undefined), '');
+});
+
+test('the live is named by its plain profile name, and by its handle when the name has emoji or symbols', () => {
+  assert.equal(spokenHost({ handle: 'coachaog', name: 'Coach AOG' }), 'Coach AOG');
+  assert.equal(spokenHost({ handle: 'helpmedia_a.w.a', name: 'Asian World Assembly' }), 'Asian World Assembly');
+  assert.equal(spokenHost({ handle: 'helpmedia_a.w.a', name: 'Asian World Assembly \u{1F525}\u{1F64F}' }), 'helpmedia A W A'); // emoji: use the handle
+  assert.equal(spokenHost({ handle: 'coachaog', name: '\u{1F602}\u{1F602}\u{1F602}' }), 'coachaog');
+  assert.equal(spokenHost({ handle: 'coachaog', name: fullwidth('Coach') }), 'coachaog');        // a fancy font is not read as the name
+  assert.equal(spokenHost({ handle: 'coachaog', name: '' }), 'coachaog');                        // YouTube sends no display name
+  assert.equal(spokenHost({ handle: 'coachaog', name: 'A'.repeat(60) }), 'coachaog');            // far too long to say
+  assert.equal(spokenHost({ handle: '', name: '' }), '');
+  assert.equal(spokenHost(undefined), '');
 });

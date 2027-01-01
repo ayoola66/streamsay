@@ -86,7 +86,7 @@ export async function connectYouTube(session: Session, context: ProviderContext)
     const liveChatId = vid.items?.[0]?.liveStreamingDetails?.activeLiveChatId;
     if (!liveChatId) throw new ChannelError('This live stream has no active chat.');
     const title = vid.items?.[0]?.snippet?.title;
-    markConnected(session, `Connected to ${handle} live chat${title ? ` ("${title}")` : ''}`);
+    markConnected(session, `Connected to ${handle} live chat${title ? ` ("${title}")` : ''}`, { handle: handle.slice(1), name: '' });
 
     let pageToken = '';
     const recentIds = new Set<string>();

@@ -83,7 +83,7 @@ function mockProviders(connectorPath) {
       this.emit(WebcastEvent.SHARE, payload('pending share', String(Date.now())));
       note('tiktok share pending');
     }, 25);
-    return { roomId: 'test' };
+    return { roomId: 'test', roomInfo: { owner: { nickname: 'Coach AOG' } } };
   };
   TikTokLiveConnection.prototype.disconnect = async function () {
     note('tiktok transport closing');
@@ -364,6 +364,8 @@ test('TikTok filters its startup batch before grouping and publishes connected b
   await until(() => seen('join').length === 1 && providerNoted('tiktok share pending'), 1500, 'live TikTok events');
   const ready = events.findIndex((e) => e.type === 'status' && e.state === 'connected' && e.owner === 'tiktok-tab');
   assert.ok(ready >= 0 && ready < events.indexOf(seen('chat')[0]));
+  // the connected status says whose live it is, so the page can show and say it
+  assert.deepEqual(events[ready].host, { handle: 'test', name: 'Coach AOG' });
   assert.deepEqual(seen('chat').map((e) => e.text), ['at cutoff']);
   assert.equal(seen('join')[0].user, 'recent join');
   assert.equal(seen('join')[0].owner, 'tiktok-tab');

@@ -1,8 +1,8 @@
-import type { StreamPayloads, Platform, ConnectionState, EventDetails, EventKind } from '../contracts';
+import type { StreamPayloads, Platform, ConnectionState, EventDetails, EventKind, LiveHost } from '../contracts';
 
 export type Log = (level: string, source: string, message: string) => void;
 export type Push = <K extends keyof StreamPayloads>(type: K, data: StreamPayloads[K]) => void;
-export type SetStatus = (state: ConnectionState, platform: Platform | null, message: string, owner?: string | null) => void;
+export type SetStatus = (state: ConnectionState, platform: Platform | null, message: string, owner?: string | null, host?: LiveHost) => void;
 export type Send = (kind: EventKind, user: string | undefined, details?: EventDetails) => void;
 export type Emit = (platform: Platform, kind: EventKind, user: string | undefined, details?: EventDetails) => void;
 

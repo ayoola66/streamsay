@@ -68,3 +68,26 @@ export function speakableName(raw, max = 24) {
     const changed = original.normalize('NFC') !== original.normalize('NFKC') || foldFancy(original) !== original.normalize('NFKC');
     return { ok: true, name: readable, reason: '', changed };
 }
+// A profile handle as the voice should say it. "_", "." and "-" become spaces, words are split where the case or a digit
+// changes, a piece with no vowel or a short all-caps piece is spelled out, and anything else is said as a word.
+//   "helpmedia_a.w.a" -> "helpmedia A W A"     "CoachAOG" -> "Coach AOG"     "xkcd" -> "X K C D"
+export function spokenHandle(handle) {
+    const pieces = foldFancy(String(handle ?? '').replace(/^@/, ''))
+        .split(/[\s._-]+/)
+        .flatMap((part) => part.split(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/u))
+        .filter(Boolean);
+    return pieces.map((p) => {
+        if (!/^\p{L}+$/u.test(p))
+            return p;
+        const spell = p.length === 1 || !/[aeiouy]/i.test(p) || (p.length <= 4 && p === p.toUpperCase());
+        return spell ? [...p.toUpperCase()].join(' ') : p;
+    }).join(' ');
+}
+// Who the app says it is connected to. The profile name is used when it is plain letters ("Coach AOG"). A name with emoji,
+// symbols or a fancy font is not read out; the account handle is said instead, because a handle never has emoji.
+export function spokenHost(host) {
+    const name = String(host?.name ?? '').replace(/\s+/g, ' ').trim();
+    if (name && speakableName(name, 40).ok && clean(name, 200) === name && name.length <= 40)
+        return name;
+    return spokenHandle(host?.handle);
+}
