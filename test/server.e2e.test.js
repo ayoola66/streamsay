@@ -83,7 +83,7 @@ function mockProviders(connectorPath) {
       this.emit(WebcastEvent.SHARE, payload('pending share', String(Date.now())));
       note('tiktok share pending');
     }, 25);
-    return { roomId: 'test', roomInfo: { owner: { nickname: 'Coach AOG' } } };
+    return { roomId: 'test', roomInfo: { data: { owner: { nickname: 'Coach AOG' } } } };
   };
   TikTokLiveConnection.prototype.disconnect = async function () {
     note('tiktok transport closing');

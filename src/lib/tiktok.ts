@@ -88,8 +88,9 @@ export async function connectTikTok(session: Session, context: ProviderContext) 
     // Tell the flow who the host is by number too, so a gift to the host is never counted as a second person (shape not guaranteed, so try each name)
     const owner = state.roomInfo?.owner || {};
     flow.learnHost([owner.id_str, owner.user_id, owner.id, owner.userId, state.roomInfo?.owner_user_id_str, state.roomInfo?.owner_user_id, state.roomInfo?.ownerUserId]);
-    // The profile's display name, so the app can say who it is connected to (the name is not guaranteed to be there)
-    const displayName = [owner.nickname, owner.display_name, owner.displayName].find((n) => typeof n === 'string' && n.trim());
+    // The profile's display name, so the app can say who it is connected to. TikTok's room info keeps the host under data.owner (checked against a real live); the flat shape is tried too. The name is not guaranteed to be there.
+    const profile = (state.roomInfo?.data as { owner?: Record<string, unknown> } | undefined)?.owner || owner;
+    const displayName = [profile.nickname, profile.display_name, profile.displayName].find((n) => typeof n === 'string' && n.trim());
     markConnected(session, `Connected to @${username} (room ${state.roomId})`, { handle: username, name: displayName ? String(displayName).trim() : '' });
     for (const handle of startup) handle();
     startup.length = 0;
