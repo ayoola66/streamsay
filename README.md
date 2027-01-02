@@ -65,7 +65,7 @@ Everything below is in the free app. There is no paid tier, and nothing is cappe
 | No daily limit on how much is spoken | Yes |
 | Your own sound files (mp3, wav, ogg, m4a) per event, plus five built-in sounds | Yes |
 | A different sound and message for one specific gift | Yes |
-| Sound effects board: nine buttons you press by hand while live (or keys 1 to 9). 20 real recordings come with it, and any mp3 you put in the sounds folder can go on a button | Yes |
+| Sound effects board: nine buttons you press by hand while live (or keys 1 to 9). 20 real recordings come with it, and any mp3 you put in the sounds folder can go on a button. Sounds already on the board are greyed out in the swap list | Yes |
 | Special messages for bigger gifts (by diamonds, or Super Chat amount) | Yes |
 | Skip the line being said, or mute and clear the queue | Yes |
 
@@ -167,7 +167,7 @@ Then open http://localhost:3000.
 3. Use the **TikTok / YouTube** switch at the top to pick the platform you are about to use.
 4. Open **Live** and press the Test buttons (Join, Gift, Share and so on). They go through your real messages and sounds, so you hear exactly what a live will sound like. You do not need to be live for this.
 5. Open **Sound & voice** to pick a voice, speed and volume.
-6. **Go live on TikTok or YouTube first**, then press **Connect**. You should hear "Voice is on" and then "Connected ... Listening now".
+6. **Go live on TikTok or YouTube first**, then press **Connect**. You should hear "Voice is on" and then "Connected to" and the name of the live, for example "Connected to Coach AOG TikTok Live. Listening now." If you hear the wrong name, press **Disconnect** and check the username under **Accounts**.
 7. Keep the StreamSay page open in its tab for the whole live. If you close the tab, the voice stops.
 
 ## TikTok
@@ -221,7 +221,8 @@ The four numbers are in the "Shares and gift rushes" card under Messages. Put 0 
 
 - **Voice.** The default is Kokoro, a free natural voice that runs on your computer. The first spoken line is slow because it downloads the voice model once (about 90 MB). After that it works offline. If Kokoro cannot load, StreamSay uses your browser's voice and the Log tab records the fallback category. Set **Gift voice** to give gifts and gift rushes a separate voice, or leave it on **Use default voice**.
 - **Sound effects.** Under Sound & voice you can add your own mp3, wav, ogg or m4a files (up to 10 MB each) and pick one for each kind of event. The sound plays first, then the spoken line. Five built-in sounds work without any files.
-- **Sound effects board.** On the Live tab, nine buttons play a clap, laugh, drum roll and so on the moment you press them, or press keys 1 to 9. Press **Swap sounds** to choose another sound for a button. The list is every sound file in your `sounds/` folder, so to add one, copy an mp3 (or wav, ogg, m4a) into that folder, or choose **Upload your own sound…**, or drag a file onto a button. The file name is the button name. 20 recordings come with StreamSay; where each one is from is in `sounds/SOUND-CREDITS.md`. Delete any you do not want.
+- **Sound effects board.** On the Live tab, nine buttons play a clap, laugh, drum roll and so on the moment you press them, or press keys 1 to 9. Press **Swap sounds** to choose another sound for a button. The list is every sound file in your `sounds/` folder, so to add one, copy an mp3 (or wav, ogg, m4a) into that folder, or choose **Upload your own sound…**, or drag a file onto a button. The file name is the button name. A sound that is already on one of the nine buttons is greyed out in the list, marked with the button it is on, so you can see what is free. To move it, change that button first. 20 recordings come with StreamSay; where each one is from is in `sounds/SOUND-CREDITS.md`. Delete any you do not want.
+- **Saying whose live it joined.** When you connect, StreamSay says the name of the live out loud, for example "Connected to Coach AOG TikTok Live", and the bar at the top shows the profile. It uses the profile's display name. If that name has emoji, symbols or fancy letters, it says the username instead, spelling out single letters and short capitals ("helpmedia A W A"). A username written in one lowercase run, like coachaog, is said as one word.
 - **Gifts with their own sound.** Add a row for one specific gift (Rose, Galaxy, Lion and so on) to give it its own sound and message. The gift list fills in as gifts arrive, and the full list loads the first time you connect to a TikTok live.
 - **Big gifts.** Add a tier such as "at least 100 diamonds" to say something special for a bigger gift. On YouTube the number is the Super Chat amount in your currency.
 - **Which one wins.** A gift with its own row always uses that row, however much it is worth (a Money Gun worth 500 gets your Money Gun message, not the "100 plus" one). A gift without a row uses the highest tier its value reaches. Anything else uses the general Gifts message.
