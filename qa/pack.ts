@@ -144,6 +144,7 @@ const approved = [
   'test/session.test.mjs',
   'test/setup.test.mjs',
   'test/speech.test.js',
+  'test/tiktok-host.test.mjs',
   'tsconfig.browser.json',
   'tsconfig.server.json',
 ];
